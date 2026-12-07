@@ -7,10 +7,10 @@
 
 #### Goals for this Module
 
-- [ ] Make the Booby Trap more challenging.
-- [ ] Update the comeback system.
-- [ ] Add a Rift Powers Guide to the start menu.
-- [ ] Fix gameplay rules and instructions.
+- [x] Make the Booby Trap more challenging.
+- [x] Update the comeback system.
+- [x] Add a Rift Powers Guide to the start menu.
+- [x] Fix gameplay rules and instructions.
 
 #### Progress
 

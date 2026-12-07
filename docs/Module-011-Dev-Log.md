@@ -7,42 +7,38 @@
 
 #### Goals for this Module
 
-- [x] Make the Booby Trap more challenging.
-- [x] Update the comeback system.
-- [x] Add a Rift Powers Guide to the start menu.
-- [x] Fix gameplay rules and instructions.
+- [ ] Make the Booby Trap more challenging.
+- [ ] Update the comeback system.
+- [ ] Add a Rift Powers Guide to the start menu.
+- [ ] Fix gameplay rules and instructions.
 
 #### Progress
 
-- **What I accomplished**:
-  - Reduced the Booby Trap escape timer from 10 seconds to 5 seconds.
-  - Added a Free Move option to the comeback system.
-  - Limited Lucky Find to once per player per match.
-  - Added a Rift Powers Guide to the start menu.
-  - Fixed the Cracked space so rolls of 4–6 move forward and rolls of 1–3 move backward.
-  - Worked on fixing combat healing and updated the instructions.
+- **What I worked on**:
+  - Tried reducing the Booby Trap escape timer from 10 seconds to 5 seconds.
+  - Worked on adding a Free Move option and limiting Lucky Find to once per player per match.
+  - Worked on adding a Rift Powers Guide to the start menu.
+  - Adjusted the Cracked space rules and combat healing behavior.
 
 - **Challenges faced**:
-  - The Booby Trap was too easy, and some game mechanics were not working as intended.
-  - Some healing actions showed a success message without increasing health.
+  - Testing showed that the changes were not all working as expected.
+  - Some gameplay mechanics still need to be checked and fixed.
 
 - **Solutions**:
-  - Adjusted the timer and comeback options.
-  - Fixed the Cracked space dice rules.
-  - Changed healing behavior so enemies do not counterattack when a player heals.
-  - Updated the instructions to explain the changes.
+  - Reviewed the gameplay logic and updated the related instructions.
+  - More testing and debugging are needed before these goals can be marked complete.
 
 #### Learnings
 
-- I learned how small changes can improve game balance and make gameplay more challenging.
-- I also learned how important it is to test mechanics and keep instructions updated.
+- I learned that adding a feature is not enough; it also needs to be tested to make sure it works correctly.
+- I also learned that the instructions need to match the actual gameplay.
 
 #### Free Thinking
 
-- I think adding more comeback options and explaining Rift Powers before a match makes the game easier to understand and more balanced.
+- The comeback options and Rift Powers Guide can make the game easier to understand, but they need to work correctly before they are finished.
 
 #### Next Steps
 
-- Test the updated mechanics.
-- Check for any remaining bugs.
-- Make final gameplay adjustments.
+- Test the Booby Trap, comeback options, and Rift Powers Guide.
+- Fix the mechanics that are not working as expected.
+- Mark the goals complete only after they pass testing.

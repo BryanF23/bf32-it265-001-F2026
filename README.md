@@ -4,6 +4,10 @@
 ## About the Game
 Deckbound: Realms is a 2-player, turn-based fantasy board game developed for IT265. Players travel through four different realms, roll a six-sided die to move across the board, fight enemies, collect rewards, and use special abilities.
 
+PLAYABLE GAME: https://bryanfontanez.itch.io/deckboundrealms
+SOURCE REPOSITORY: https://github.com/BryanF23/bf32-it265-001-F2026
+SHOWCASE RECORDING: https://www.youtube.com/watch?v=te-TBX_tDt8
+
 ## Gameplay
 - Each player starts with 100 HP.
 - Roll the die to move across the board.

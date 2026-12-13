@@ -6,8 +6,6 @@ Deckbound: Realms is a 2-player, turn-based fantasy board game developed for IT2
 
 PLAYABLE GAME: https://bryanfontanez.itch.io/deckboundrealms
 
-SOURCE REPOSITORY: https://github.com/BryanF23/bf32-it265-001-F2026
-
 SHOWCASE RECORDING: https://www.youtube.com/watch?v=te-TBX_tDt8
 
 ## Gameplay

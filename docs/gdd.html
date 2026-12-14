@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deckbound: Realms — Game Design Document</title>
+<style>
+:root{color-scheme:light;--ink:#202733;--muted:#5b6573;--line:#dce2e9;--accent:#394e70;--paper:#fff;--wash:#f4f6f9}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:900px;margin:36px auto;padding:48px 56px;background:var(--paper);box-shadow:0 8px 32px #16243a12}
+h1{font-size:2.25rem;line-height:1.15;margin:0 0 8px;color:#1f2d40}
+h2{font-size:1.45rem;margin:42px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--accent)}
+h3{font-size:1.08rem;margin:24px 0 6px}
+p{margin:7px 0 14px}ul{padding-left:24px;margin:7px 0 16px}li{margin:3px 0}
+.meta{color:var(--muted);margin:0 0 26px}.recording{padding:14px 18px;background:#eef2f7;border-left:4px solid var(--accent);margin:22px 0 32px}
+a{color:#2458a6;overflow-wrap:anywhere}.top{margin-bottom:26px}
+@media(max-width:700px){main{margin:0;padding:28px 20px;box-shadow:none}h1{font-size:1.8rem}}
+@media print{body{background:white}main{max-width:none;margin:0;padding:0;box-shadow:none}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<h1>Deckbound: Realms</h1>
+<p class="meta">Game Design Document · Bryan Fontanez · IT265 – Game Architecture and Design · Unity · PC / WebGL (itch.io)</p>
+<div class="recording"><strong>Showcase Recording:</strong> <a href="https://www.youtube.com/watch?v=te-TBX_tDt8">Watch the Deckbound: Realms showcase</a></div>
+</header>
+
+<h2>1. Overview</h2>
+<h3>Game Concept</h3>
+<p>Deckbound: Realms is a two-player fantasy board game. Players roll dice, move across a board, fight enemies, collect cards, and use special abilities. The goal is to reach the end before the other player or defeat them by reducing their health to zero.</p>
+<h3>Genre</h3>
+<ul><li>Fantasy</li><li>Board game</li><li>Turn-based strategy</li><li>Card-based combat</li></ul>
+<h3>Target Audience</h3>
+<p>Players who enjoy fantasy games, strategy, board games, and competitive multiplayer games.</p>
+<h3>Game Flow</h3>
+<p>Players start at the main menu, where they can start a game, view the instructions, or open the Rift Powers Guide.</p>
+<p>During a match, players take turns rolling a die, moving across the board, and doing whatever action the space they land on does. The match ends when someone reaches the final space or their opponent runs out of health.</p>
+
+<h2>2. Look and Feel</h2>
+<p>The game has a simple 3D fantasy style with a top-down camera.</p>
+<p>The board consists of 50 spaces arranged along one connected path, divided into four themed realms:</p>
+<ul><li>Castle</li><li>Caves</li><li>Forest</li><li>Graveyard</li></ul>
+<p>The goal is to make the board easy to follow while giving each realm its own appearance.</p>
+
+<h2>3. Gameplay and Mechanics</h2>
+<h3>Basic Gameplay</h3>
+<ul><li>Two players compete locally.</li><li>Each player starts with 100 HP.</li><li>Players use a six-sided die to move.</li><li>Players take turns until someone wins.</li><li>Players can collect cards, potions, and Rift Points.</li></ul>
+<h3>Board Spaces</h3>
+<ul>
+<li><strong>Enemy:</strong> Starts a battle.</li>
+<li><strong>Reward:</strong> Gives a bonus card or potion.</li>
+<li><strong>Cracked:</strong> Roll again. A 4–6 moves forward two spaces. A 1–3 moves backward two spaces and discards a card.</li>
+<li><strong>Risky Shortcut:</strong> Roll again. A 4–6 moves forward three spaces. A 1–3 moves backward two spaces and loses 10 HP.</li>
+<li><strong>Campfire:</strong> Restores 25 HP. Campfires do not work in the Graveyard.</li>
+<li><strong>Booby Trap:</strong> Press Break Out 20 times within five seconds. Failure moves the player backward two spaces.</li>
+<li><strong>Rift:</strong> Gives the player Rift Points.</li>
+</ul>
+<h3>Rift Powers</h3>
+<p>Players collect three Rift Points to unlock one special power. Their points reset after choosing.</p>
+<ul>
+<li><strong>Rift Fury:</strong> Adds 30 damage to the next attack.</li>
+<li><strong>Rift Guardian:</strong> Restores up to 50 HP and blocks three enemy attacks.</li>
+<li><strong>Rift Rush:</strong> Moves the player forward five spaces.</li>
+<li><strong>Rift Curse:</strong> Gives the opponent's next enemy 30 additional HP.</li>
+</ul>
+<h3>Comeback System</h3>
+<p>Players who fall at least six spaces behind can receive a comeback choice.</p>
+<ul>
+<li><strong>Rally Step:</strong> Adds two spaces to the next roll.</li>
+<li><strong>Second Wind:</strong> Restores 30 HP.</li>
+<li><strong>Lucky Find:</strong> Gives a random card or potion. Can only be used once per player per match.</li>
+<li><strong>Free Move:</strong> Adds one space to the next movement.</li>
+</ul>
+<h3>Combat</h3>
+<p>Combat happens when a player lands on an Enemy space.</p>
+<p>Available actions include:</p>
+<ul>
+<li><strong>Regular Attack:</strong> 20 damage.</li>
+<li><strong>Fireball:</strong> 30 damage, with a 15% chance to miss.</li>
+<li><strong>Heal:</strong> Restores up to 25 HP.</li>
+<li><strong>Greater Heal:</strong> Restores up to 40 HP.</li>
+<li><strong>Potion:</strong> Restores up to 30 HP.</li>
+</ul>
+<p>Enemies have a 40% chance to miss their attacks and a 60% chance to hit. Shields can block enemy attacks.</p>
+<h3>Movement and Physics</h3>
+<p>Players move automatically along the board after rolling. Movement follows a fixed path instead of allowing free movement.</p>
+<p>The game does not use realistic physics as a main mechanic.</p>
+<h3>Items and Economy</h3>
+<p>Players collect cards, potions, shields, and Rift Points. There is no money or shop system. Players must manage their resources to survive battles and progress through the board.</p>
+
+<h2>4. Screen Flow</h2>
+<p>The game includes the following screens:</p>
+<ul><li><strong>Main Menu:</strong> Start a game or open the guides.</li><li><strong>Instructions:</strong> Explains the rules and gameplay.</li><li><strong>Rift Powers Guide:</strong> Explains all four Rift Powers.</li><li><strong>Gameplay:</strong> Shows the board, player health, dice, cards, and controls.</li><li><strong>Victory Screen:</strong> Announces the winner and allows players to return to the menu.</li></ul>
+
+<h2>5. Game Options and Saving</h2>
+<p>The current game is designed for two players sharing one computer.</p>
+<p>Players can start a new match after returning to the main menu. The current prototype does not include a permanent save system or online multiplayer.</p>
+
+<h2>6. Story, Setting, and Characters</h2>
+<h3>Story</h3>
+<p>Two adventurers compete to travel through four dangerous realms. Along the way, they fight enemies, avoid traps, collect rewards, and use magical Rift Powers to gain an advantage. The current prototype focuses more on gameplay than storytelling.</p>
+<h3>Game World</h3>
+<p>The board is divided into four areas:</p>
+<ul><li><strong>Castle:</strong> The starting area.</li><li><strong>Caves:</strong> An underground environment.</li><li><strong>Forest:</strong> A natural environment.</li><li><strong>Graveyard:</strong> The final area with a darker atmosphere.</li></ul>
+<h3>Characters</h3>
+<p>The game has two player characters. Both have the same starting health, movement rules, and available abilities.</p>
+<p>Enemies appear during combat encounters. Their main purpose is to challenge players and make it harder to reach the end.</p>
+
+<h2>7. Levels</h2>
+<p>The game uses one continuous board with 50 spaces instead of separate levels.</p>
+<p>Players travel through the Castle, Caves, Forest, and Graveyard before reaching the final space.</p>
+<p>Each area contains different board spaces, including enemies, rewards, traps, campfires, and Rift spaces.</p>
+
+<h2>8. Interface and Controls</h2>
+<h3>Interface</h3>
+<p>The gameplay screen displays:</p>
+<ul><li>Player health.</li><li>Current player turn.</li><li>Dice roll and movement.</li><li>Combat information.</li><li>Available cards and potions.</li><li>Rift Points and abilities.</li><li>End Turn button.</li></ul>
+<p>The camera uses a top-down view of the board.</p>
+<h3>Controls</h3>
+<ul><li><strong>Mouse Click:</strong> Select buttons and perform actions.</li><li><strong>Roll:</strong> Roll the six-sided die.</li><li><strong>Card Buttons:</strong> Use available cards.</li><li><strong>Potion:</strong> Use a healing potion.</li><li><strong>Break Out:</strong> Attempt to escape a trap.</li><li><strong>End Turn:</strong> Finish your turn and switch players.</li><li><strong>Exit:</strong> Return to the main menu.</li></ul>
+<h3>Audio</h3>
+<p>The planned audio includes fantasy background music and sound effects for dice rolls, attacks, healing, traps, and abilities. A complete audio system is a possible future improvement.</p>
+<h3>Help System</h3>
+<p>The Instructions screen explains the main rules. The Rift Powers Guide explains what each special ability does.</p>
+
+<h2>9. Artificial Intelligence</h2>
+<p>The current game does not have a computer-controlled player. It is designed for two local players.</p>
+<p>Enemies have basic turn-based attacks during combat. They have a 40% chance to miss.</p>
+<p>The game also uses programmed systems to handle movement, dice rolls, combat, rewards, and special abilities.</p>
+<p>Players follow a fixed board path, so advanced pathfinding is not needed.</p>
+
+<h2>10. Technical</h2>
+<h3>Target Hardware</h3>
+<p>PC and web browsers using WebGL.</p>
+<h3>Development Software</h3>
+<ul><li>Unity 6000.6.12f1</li><li>C#</li><li>WebGL</li><li>itch.io for distribution</li></ul>
+<h3>Network</h3>
+<p>The game is designed for local multiplayer and does not require online multiplayer.</p>
+<h3>Game Art</h3>
+<p>The board uses simple 3D shapes and materials. Each realm has its own visual theme.</p>
+<p>Future versions could include more detailed character models, enemies, animations, and visual effects.</p>
+
+<h2>11. Current Prototype and Future Plans</h2>
+<p>The current prototype focuses on building the main gameplay systems.</p>
+<h3>Current Development</h3>
+<ul><li>50-space board.</li><li>Four themed realms.</li><li>Two-player local gameplay.</li><li>Six-sided dice movement.</li><li>Enemy combat.</li><li>Cards and potions.</li><li>Rift Powers.</li><li>Comeback system.</li><li>Main menu and instructions.</li><li>Victory screen.</li></ul>
+<p>Some recently updated mechanics still need testing and debugging before they can be considered finished.</p>
+<h3>Future Plans</h3>
+<ul><li>Online multiplayer.</li><li>Computer-controlled opponents.</li><li>More enemies and cards.</li><li>Improved character models and animations.</li><li>More detailed environments.</li><li>Additional game modes.</li><li>Expanded story and sound effects.</li></ul>
+</main>
+</body>
+</html>

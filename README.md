@@ -1,37 +1,56 @@
-# bf32-it265-001-F2026
 # Deckbound: Realms
 
-## About the Game
-Deckbound: Realms is a 2-player, turn-based fantasy board game developed for IT265. Players travel through four different realms, roll a six-sided die to move across the board, fight enemies, collect rewards, and use special abilities.
+A two-player, turn-based fantasy board game developed for **IT265 – Game Architecture and Design** at NJIT.
 
-PLAYABLE GAME: https://bryanfontanez.itch.io/deckboundrealms
+## Project links
 
-SHOWCASE RECORDING: https://www.youtube.com/watch?v=te-TBX_tDt8
+- **Playable game:** [Deckbound: Realms on itch.io](https://bryanfontanez.itch.io/deckboundrealms)
+- **Final Game Design Document:** [Read the GDD on GitHub Pages](https://bryanf23.github.io/bf32-it265-001-F2026/gdd.html)
+- **Showcase recording:** [Watch the complete gameplay presentation](https://www.youtube.com/watch?v=te-TBX_tDt8)
+- **Source repository:** [View this GitHub repository](https://github.com/BryanF23/bf32-it265-001-F2026)
+- **Unity source package:** [Open the DeckboundUnityProject folder](DeckboundUnityProject/)
+
+## About the game
+
+Deckbound: Realms is a two-player fantasy board game. Players travel through four different realms, roll a six-sided die to move across a 50-space board, fight enemies, collect rewards, and use special abilities.
 
 ## Gameplay
+
 - Each player starts with 100 HP.
-- Roll the die to move across the board.
-- Land on different spaces that can trigger battles, rewards, traps, or special events.
-- Use cards, healing items, and abilities to help during the game.
-- Collect Rift Points to unlock powerful Rift abilities.
-- The first player to reach the end wins, or wins if the opponent's HP reaches 0.
+- Players take turns rolling a six-sided die, moving along the board, resolving the space they land on, and ending their turn.
+- Board spaces can trigger battles, rewards, traps, healing, or special events.
+- Players use cards, healing items, shields, and abilities during encounters.
+- Collect three Rift Points to unlock one of four Rift Powers.
+- A player wins by reaching the final space or reducing the opponent's HP to zero.
 
 ## Realms
-The game features four different areas:
+
+The board contains four themed areas:
+
 - Castle
 - Caves
 - Forest
 - Graveyard
 
-## Game Features
-- Turn-based movement using a six-sided die.
+## Game features
+
+- Turn-based movement and a 50-space board.
+- Local two-player gameplay on one device.
 - Enemy encounters and card-based combat.
-- Different board spaces with unique effects.
-- Rift Powers that give players special advantages.
-- Comeback abilities to help players who fall behind.
-- Main menu with game instructions and a Rift Powers Guide.
+- Board spaces with different effects.
+- Four Rift Powers.
+- A comeback system for players who fall behind.
+- Main menu, instructions, Rift Powers Guide, and victory screen.
+
+## Unity source package
+
+The `DeckboundUnityProject/` folder contains an importable Unity asset package and instructions. The `.unitypackage` includes the main game manager, prototype scene, and Editor scene builder. It is an exported asset package, not a complete standalone Unity project; the full `Packages/` manifest and all `ProjectSettings/` files are not included.
 
 ## Development
-This project is being developed in Unity and is designed as a 3D board game. Development includes building gameplay mechanics, designing the board, creating the user interface, and testing game balance.
 
-The game is still being tested and improved as new features and fixes are added.
+- **Engine:** Unity 6000.6.12f1
+- **Language:** C#
+- **Target:** PC / WebGL
+- **Distribution:** itch.io
+
+The current prototype focuses on the core board-game experience. Online multiplayer, a computer-controlled player, permanent match saving, expanded content, and more advanced audio and animation remain possible future improvements.
